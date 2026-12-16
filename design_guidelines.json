@@ -1,0 +1,185 @@
+{
+  "project_name": "Eduvia",
+  "app_type": "hybrid_fullstack",
+  "summary": "Bilingual (FR default/EN) international-mobility agency public web app + CMS admin portal for African students, professionals, and PR candidates.",
+  "brand_identity": {
+    "name": "Eduvia",
+    "slogans": {
+      "fr": "Chaque voyage, une éducation…",
+      "en": "Every journey, an education…"
+    },
+    "logo_url": "https://customer-assets-eiarnc6j.emergentagent.net/job_b4b662e1-a9a8-4923-b23b-78e2515a0776/artifacts/0167d351115d26a3_210752.jpg",
+    "flyer_ref_url": "https://customer-assets-eiarnc6j.emergentagent.net/job_b4b662e1-a9a8-4923-b23b-78e2515a0776/artifacts/eb0396cad34feba2_210751.jpg",
+    "aesthetic": "Modern Pan-African premium mobility, welcoming academic prestige, SuccessWay-inspired floating pill aesthetics, trustworthy official travel ambiance."
+  },
+  "typography": {
+    "google_fonts": [
+      "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    ],
+    "headings": "font-['Montserrat',sans-serif] tracking-tight font-extrabold text-[#0D47A1]",
+    "body": "font-['Plus_Jakarta_Sans',sans-serif] font-normal text-slate-700 leading-relaxed",
+    "accent_eyebrow": "font-['Montserrat',sans-serif] text-xs font-bold uppercase tracking-[0.2em] text-[#F57C20]",
+    "hierarchy": {
+      "h1": "text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-sm sm:text-base",
+      "caption": "text-xs font-medium text-slate-500"
+    }
+  },
+  "color_palette": {
+    "brand_colors": {
+      "dark_blue": "#0D47A1",
+      "light_blue": "#29B6F6",
+      "brand_orange": "#F57C20",
+      "accent_amber": "#FFA000",
+      "navy_surface": "#071E3D",
+      "pure_white": "#FFFFFF",
+      "off_white": "#F8FAFC",
+      "emerald_success": "#10B981"
+    },
+    "css_variables": {
+      "light": {
+        "--background": "210 40% 98%",
+        "--foreground": "222 47% 11%",
+        "--card": "0 0% 100%",
+        "--card-foreground": "222 47% 11%",
+        "--popover": "0 0% 100%",
+        "--popover-foreground": "222 47% 11%",
+        "--primary": "217 85% 34%",
+        "--primary-foreground": "0 0% 100%",
+        "--secondary": "199 92% 56%",
+        "--secondary-foreground": "217 85% 20%",
+        "--accent": "26 91% 54%",
+        "--accent-foreground": "0 0% 100%",
+        "--muted": "214 32% 91%",
+        "--muted-foreground": "215 16% 47%",
+        "--border": "214 32% 91%",
+        "--ring": "217 85% 34%",
+        "--radius": "0.75rem"
+      },
+      "dark": {
+        "--background": "222 47% 6%",
+        "--foreground": "210 40% 98%",
+        "--card": "222 47% 9%",
+        "--card-foreground": "210 40% 98%",
+        "--primary": "199 92% 56%",
+        "--primary-foreground": "222 47% 11%",
+        "--secondary": "217 85% 34%",
+        "--secondary-foreground": "0 0% 100%",
+        "--accent": "26 91% 54%",
+        "--accent-foreground": "0 0% 100%",
+        "--muted": "217 33% 17%",
+        "--muted-foreground": "215 20% 65%",
+        "--border": "217 33% 17%",
+        "--ring": "199 92% 56%"
+      }
+    }
+  },
+  "layout_and_spacing": {
+    "container_padding": "px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto",
+    "section_spacing": "py-16 md:py-24 space-y-12",
+    "border_radius": {
+      "pill": "rounded-full",
+      "card": "rounded-2xl",
+      "sub_card": "rounded-xl",
+      "badge": "rounded-full"
+    },
+    "shadows": {
+      "floating_pill": "0 10px 30px -5px rgba(13, 71, 161, 0.12), 0 4px 12px -2px rgba(13, 71, 161, 0.08)",
+      "card_soft": "0 12px 35px -8px rgba(13, 71, 161, 0.08)",
+      "card_hover": "0 20px 40px -12px rgba(245, 124, 32, 0.18)",
+      "glow_orange": "0 0 25px rgba(245, 124, 32, 0.35)",
+      "glow_blue": "0 0 25px rgba(41, 182, 246, 0.35)"
+    }
+  },
+  "key_components_styling": {
+    "floating_pill_navbar": {
+      "wrapper": "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl transition-all duration-300",
+      "container": "bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-2xl rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between",
+      "logo": "h-9 sm:h-11 w-auto object-contain rounded-md",
+      "links": "hidden md:flex items-center gap-1 text-sm font-semibold text-slate-700",
+      "active_link": "text-[#0D47A1] bg-sky-50 rounded-full px-3 py-1",
+      "lang_switcher": "inline-flex items-center rounded-full bg-slate-100 p-0.5 text-xs font-bold border border-slate-200",
+      "cta_button": "bg-[#F57C20] hover:bg-[#e06b12] text-white text-xs sm:text-sm font-bold rounded-full px-4 py-2 shadow-md hover:shadow-lg transition"
+    },
+    "hero_section": {
+      "bg": "relative bg-gradient-to-b from-[#071E3D] via-[#0D47A1] to-[#0A2A5E] text-white pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden",
+      "accent_grid": "absolute inset-0 bg-[radial-gradient(#29B6F6_1px,transparent_1px)] [background-size:24px_24px] opacity-15",
+      "badge": "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold text-[#29B6F6]",
+      "ctas": {
+        "primary": "bg-[#F57C20] hover:bg-[#e06b12] text-white font-bold rounded-full px-6 py-3.5 shadow-lg shadow-orange-500/30",
+        "secondary": "bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-md font-bold rounded-full px-6 py-3.5"
+      },
+      "stats_counter": "grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15"
+    },
+    "destination_cards": {
+      "wrapper": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6",
+      "card": "group relative h-96 rounded-2xl overflow-hidden shadow-lg border border-slate-200/80 cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl",
+      "image": "w-full h-full object-cover transition-transform duration-500 group-hover:scale-110",
+      "overlay": "absolute inset-0 bg-gradient-to-t from-[#071E3D] via-[#071E3D]/50 to-transparent",
+      "flag_badge": "absolute top-4 right-4 bg-white/90 backdrop-blur-md text-xs font-bold px-3 py-1 rounded-full shadow-md text-slate-800",
+      "tag_pill": "inline-block text-[11px] font-bold uppercase tracking-wider text-[#29B6F6] bg-black/40 backdrop-blur-md px-2.5 py-0.5 rounded-md mb-2"
+    },
+    "pricing_cards": {
+      "wrapper": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch",
+      "featured_badge": "bg-[#F57C20] text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full tracking-wider absolute -top-3.5 left-1/2 -translate-x-1/2 shadow-md",
+      "installment_tag": "inline-block bg-sky-50 border border-sky-200 text-[#0D47A1] text-xs font-bold px-3 py-1 rounded-full mt-2"
+    },
+    "quote_calculator": {
+      "container": "bg-gradient-to-br from-white to-slate-50 border border-slate-200 rounded-3xl p-6 md:p-10 shadow-xl",
+      "breakdown_box": "bg-[#071E3D] text-white rounded-2xl p-6 shadow-inner space-y-4",
+      "total_highlight": "text-2xl sm:text-3xl font-black text-[#29B6F6]"
+    },
+    "floating_whatsapp": {
+      "button": "fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba59] text-white p-4 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200",
+      "badge": "absolute -top-1 -right-1 bg-[#F57C20] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+    },
+    "compliance_disclaimer_banner": {
+      "style": "bg-slate-100 border-t border-slate-200 text-xs text-slate-500 py-6 px-4 text-center leading-relaxed",
+      "notice": "Eduvia est une agence d'assistance et de conseil éducatif. Nous ne garantissons pas l'octroi des visas qui relève de la compétence exclusive des services consulaires. Frais d'assistance non remboursables."
+    },
+    "cms_admin": {
+      "sidebar": "w-64 bg-[#071E3D] text-slate-200 border-r border-slate-800 flex flex-col justify-between py-6 px-4",
+      "header": "h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-30",
+      "dual_lang_editor": "grid grid-cols-1 lg:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200",
+      "fr_col": "border-l-4 border-l-[#0D47A1] pl-4 space-y-3",
+      "en_col": "border-l-4 border-l-[#29B6F6] pl-4 space-y-3",
+      "status_badge": {
+        "published": "bg-emerald-100 text-emerald-800 border-emerald-200 text-xs font-semibold px-2.5 py-0.5 rounded-full",
+        "draft": "bg-amber-100 text-amber-800 border-amber-200 text-xs font-semibold px-2.5 py-0.5 rounded-full"
+      }
+    }
+  },
+  "motion_and_interactions": {
+    "rules": [
+      "Use micro-animations for card hover: transform -translate-y-1.5 duration-200 ease-out",
+      "Use subtle stagger on section reveal with simple Tailwind opacity and translate classes",
+      "Button active feedback: active:scale-95 transition-transform duration-150",
+      "Dropdown and modals: opacity-0 scale-95 to opacity-100 scale-100 ease-out duration-150",
+      "Avoid transition: all; always specify transition-transform, transition-colors, or transition-opacity",
+      "Honor prefers-reduced-motion with motion-reduce:transition-none"
+    ]
+  },
+  "curated_image_assets": {
+    "hero_students": "https://images.unsplash.com/photo-1594750852563-5ed8e0421d40?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "campus_graduates": "https://images.unsplash.com/photo-1627556704243-5f0771d90783?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "smiling_graduate": "https://images.unsplash.com/photo-1768489038182-7db6980fd841?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "destination_canada": "https://images.pexels.com/photos/234281/pexels-photo-234281.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "destination_france": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "destination_ireland": "https://images.pexels.com/photos/41359524/pexels-photo-41359524.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "destination_china": "https://images.unsplash.com/photo-1431274172761-fca41d930114?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "instructions_to_main_agent": [
+    "Use JavaScript (.js/.jsx) for all React frontend components, consistent with existing repository files in /app/frontend/src/.",
+    "Implement language state (FR default, EN toggle) with localStorage persistence and reactive context for all public & CMS screens.",
+    "Navbar MUST be floating pill rounded-full with high backdrop-blur and non-transparent background.",
+    "Pricing cards must explicitly show France: 350 000 FCFA (e.g. 2 installments), Ireland: 400 000 FCFA, Canada & China: Sur devis / Request a quote.",
+    "Quote calculator must compute live base fees, registration type surcharge, selected destination, and installment split with promo code support.",
+    "Include consultation slot booking with date/time pickers and university placement vs short professional training selectors.",
+    "Admin CMS must provide side-by-side FR/EN fields, section ordering, draft/published status toggle, leads, quotes, and booking management tables.",
+    "Add mandatory data-testid to every interactive element (e.g., data-testid='navbar-book-call-btn', data-testid='lang-switcher-fr', data-testid='quote-calculator-submit').",
+    "Include floating WhatsApp action button with direct wa.me link fallback and compliance disclaimers in footer & booking confirmations."
+  ]
+}

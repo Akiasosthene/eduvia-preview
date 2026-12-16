@@ -1,0 +1,30 @@
+# Phase 1 Journeys
+
+- JRN-1 — steps: open site root. expected: redirected to /fr/; French home with hero, destination cards (Canada, France, Irlande, Chine), book-a-call section, floating WhatsApp button, footer with no-guarantee disclaimer.
+- JRN-2 — steps: on /fr/ click "EN" in switcher. expected: URL becomes /en/ equivalent, all visible UI text in English; reload keeps English; head has hreflang fr/en/x-default.
+- JRN-3 — steps: open Pricing in FR. expected: France "350 000 FCFA", Irlande "400 000 FCFA", Canada & Chine show "Demander un devis"; assistance-fee disclaimer visible.
+- JRN-4 — steps: open each destination page (Canada, France, Ireland, China). expected: each lists its brief services; Canada work permit / PR items carry the authorized-professional notice.
+- JRN-5 — steps: Quote → France → choose package/options → apply active promo. expected: total updates live = price − discount; installments listed and sum to total.
+- JRN-6 — steps: complete quote with name/phone/email, submit. expected: reference "EDV-Q-YYYY-NNNN" shown; lead (source quote) and outbox email in FR exist in admin.
+- JRN-7 — steps: Quote → Canada. expected: no price total; submit creates "quote requested" record.
+- JRN-8 — steps: submit quote with empty phone and invalid email. expected: inline errors, nothing saved.
+- JRN-9 — steps: Book consultation, pick slot, fill form, submit. expected: confirmation reference; slot no longer offered; lead source booking.
+- JRN-10 — steps: two submissions for the same slot. expected: second gets "Ce créneau n'est plus disponible".
+- JRN-11 — steps: contact form submit. expected: success message; lead source contact in admin; 6th submission within a minute rejected.
+- JRN-12 — steps: click floating WhatsApp button. expected: opens wa.me/2250748747678.
+- JRN-13 — steps: register with email/password; log in. expected: client placeholder dashboard in current language; wrong password → "Identifiants invalides".
+- JRN-14 — steps: as client or anonymous, call a CMS/admin API. expected: 401/403; admin URLs redirect to login.
+- JRN-15 — steps: admin logs in → CMS → Home → edit hero title FR and EN as draft. expected: public site unchanged; Preview shows draft.
+- JRN-16 — steps: publish EN only. expected: /en/ shows new title, /fr/ still old; publish FR → /fr/ updated.
+- JRN-17 — steps: drag a home section to a new position, hide another, publish. expected: public home reflects new order; hidden section absent.
+- JRN-18 — steps: create new page "Bourses" / "Scholarships" with slugs, add sections, publish, add to menu as submenu. expected: page reachable at /fr/bourses and /en/scholarships, visible in nav submenu.
+- JRN-19 — steps: create new destination "Belgique" with price and services, publish. expected: appears on Destinations, Pricing, Quote calculator; archive it → disappears publicly.
+- JRN-20 — steps: change France price to 300 000 and add a 10% promotion valid today. expected: Pricing and calculator reflect new price and promo after publish.
+- JRN-21 — steps: change brand primary colour, logo and phone number in CMS, publish. expected: site-wide colours, logo and phone updated.
+- JRN-22 — steps: media library upload image, set FR/EN alt, use it in a section. expected: image displays; uploading 20 MB image or .exe rejected with error.
+- JRN-23 — steps: CRUD on blog post with category, FAQ, testimonial, scholarship, university, legal page, footer, social links, SEO meta. expected: each change visible publicly after publish; drafts invisible to anonymous including via API.
+- JRN-24 — steps: leave an EN field empty and publish. expected: EN page shows FR value, layout intact; CMS flags missing translation.
+- JRN-25 — steps: admin CMS UI with EN selected. expected: all admin labels in English; switch FR → French.
+- JRN-26 — steps: admin opens email outbox. expected: quote/booking confirmation emails listed with language and status "queued" (no SMTP configured).
+- JRN-27 — steps: view home, pricing, destination, quote at 375px width. expected: no overflow, mobile menu works, WhatsApp button not covering CTAs.
+- JRN-28 — steps: GET /sitemap.xml and /api/openapi.json. expected: both return valid content; sitemap has fr and en URLs.

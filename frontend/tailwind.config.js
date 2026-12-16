@@ -14,7 +14,17 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        heading: ['var(--font-heading)'],
+        body: ['var(--font-body)'],
+      },
       colors: {
+        ev: {
+          blue: 'rgb(var(--c-primary) / <alpha-value>)',
+          sky: 'rgb(var(--c-secondary) / <alpha-value>)',
+          orange: 'rgb(var(--c-accent) / <alpha-value>)',
+          navy: '#071E3D',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

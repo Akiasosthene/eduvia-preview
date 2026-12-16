@@ -1,0 +1,25 @@
+{"passed": 16, "failed": 0, "retest_needed": false, "bugs": [],
+ "action_items": [
+  {"type": "note", "detail": "Pricing card for Canada/Chine shows label 'Sur devis' with a 'Demander un devis' CTA inside the card; criterion satisfied by the CTA text."},
+  {"type": "note", "detail": "Admin media library (EN) rendered empty although seeded images (/api/media/seed-*.jpg) are used on the site; seed images may not be registered as media items. Verify if intended."},
+  {"type": "note", "detail": "CMS tests used tscheck- pages/destinations/promotions only; seeded home hero, France price and branding were NOT edited (fixture discipline). seed.py was not run. Residue: tscheck quotes/bookings/leads/contacts/users and archived tscheck destinations."},
+  {"type": "note", "detail": "Not exercised in browser: section reorder/hide UI, logo/colour branding, nav submenu for new page, image-in-section picker. Covered at API level where applicable (publish per-lang, fallback, archive, promo, media validation)."}
+ ],
+ "checks": [
+  {"criterion": "JRN-1/2/28", "name": "test_tscheck_seo.py", "lane": "backend", "status": "passed", "evidence": "GET /api/sitemap.xml 200 contains /fr/tarifs and /en/pricing; GET /api/openapi.json 200 with paths"},
+  {"criterion": "JRN-1/2/28", "name": "i18n-routing-seo", "lane": "browser", "status": "passed", "evidence": "/ -> /fr/; switch EN on /fr/tarifs -> /en/pricing, persists after reload, html lang=en, hreflang fr/en/x-default links present"},
+  {"criterion": "JRN-3/4/12", "name": "test_tscheck_pricing.py", "lane": "backend", "status": "passed", "evidence": "GET /api/public/pricing france 350000, irlande 400000, canada/chine pricing_mode=quote"},
+  {"criterion": "JRN-3/4/12", "name": "pricing-destinations-whatsapp", "lane": "browser", "status": "passed", "evidence": "prices 350 000/400 000, Canada card has 'Demander un devis', fee disclaimer, whatsapp href wa.me/2250748747678, Canada services + authorized-notice visible"},
+  {"criterion": "JRN-5/6/7/8", "name": "test_tscheck_quote.py::test_france_quote", "lane": "backend", "status": "passed", "evidence": "POST /api/public/quotes 200 total=360000, 3 instalments sum 360000, ref EDV-Q-2026-NNNN, lead source=quote, email lang=fr status=queued"},
+  {"criterion": "JRN-5/6/7/8", "name": "test_tscheck_quote.py::test_canada_and_validation", "lane": "backend", "status": "passed", "evidence": "Canada -> status quote_requested, no total; invalid email+empty phone -> 422 fields email,phone"},
+  {"criterion": "JRN-5/6/7/8", "name": "quote-calculator-submit", "lane": "browser", "status": "passed", "evidence": "France+Essentiel+option+BIENVENUE10 total 360 000; empty form blocked; submit shows EDV-Q-YYYY-NNNN"},
+  {"criterion": "JRN-9/10/11", "name": "test_tscheck_booking_contact.py::test_booking_double", "lane": "backend", "status": "passed", "evidence": "POST /api/public/bookings 200 ref; slot removed from /booking/slots; repeat 409 slot_unavailable"},
+  {"criterion": "JRN-9/10/11", "name": "test_tscheck_booking_contact.py::test_contact_rate_limit", "lane": "backend", "status": "passed", "evidence": "5x POST /api/public/contact 200, 6th 429"},
+  {"criterion": "JRN-9/10/11", "name": "booking-slot-taken", "lane": "browser", "status": "passed", "evidence": "pick day/slot, fill form, booking-reference displayed"},
+  {"criterion": "JRN-13/14", "name": "test_tscheck_auth.py", "lane": "backend", "status": "passed", "evidence": "register+login 200, wrong pw 401; /cms/page,/admin/stats,/cms-media 401 anon, 403 client; consultant 403"},
+  {"criterion": "JRN-13/14", "name": "auth-login-client", "lane": "browser", "status": "passed", "evidence": "'Identifiants invalides' shown; google button present; client sees 'Votre espace client arrive bientôt'; /fr/admin not accessible"},
+  {"criterion": "JRN-15/16/17/24 + 18-23", "name": "test_tscheck_cms.py", "lane": "backend", "status": "passed", "evidence": "draft page 404 public & anon preview, 200 admin preview; publish EN only -> EN 200 with FR fallback, FR still 404; new destination+promo -> pricing 200000/180000; archive removes it"},
+  {"criterion": "JRN-22/25/26/27", "name": "test_tscheck_media.py", "lane": "backend", "status": "passed", "evidence": "png upload 200, alt FR/EN PUT 200, .exe rejected, >10MB rejected"},
+  {"criterion": "JRN-22/25/26/27", "name": "admin-cms-page-preview", "lane": "browser", "status": "passed", "evidence": "admin login -> dashboard; EN admin UI fully English (sidebar, Media library, Upload)"},
+  {"criterion": "JRN-22/25/26/27", "name": "mobile-375-no-overflow", "lane": "browser", "status": "passed", "evidence": "no horizontal overflow at 375px on home/tarifs/france/devis/booking; mobile menu opens"}
+ ]}

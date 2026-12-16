@@ -1,0 +1,45 @@
+{
+  "summary": "First full run of Eduvia Phase 1. Backend: 27/27 pytest cases pass (public pricing and calculator, quotes, bookings including 409 double-booking, contact rate limit, auth, lockout, Google config, RBAC, CMS draft/preview/publish per language, EN->FR fallback, slug reserved/taken, media type/size limits, records, destination create/publish/archive, price change + automatic promotion, settings publish). Frontend: JRN-1..26 and JRN-28 pass in the browser. JRN-27 FAILS: the booking section overflows horizontally on home (/fr/, /en/) and /fr/reserver-un-appel at 375px (scrollWidth 1783px), and also at 1920px desktop (2374px). Also found: the contact rate limit can be bypassed by spoofing X-Forwarded-For, a booking ref is used up by a 409 duplicate, and ?preview=true returns 422.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/public/contact", "issue": "Rate limit is keyed on the FIRST X-Forwarded-For entry, which the client controls. Seven requests with rotating 'X-Forwarded-For: 203.0.113.N' all returned 200, so the 5/min/IP limit is trivially bypassed. Key on the right-most proxy-appended hop (or the ingress real-IP header) instead (core.py client_ip).", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/public/bookings", "issue": "next_ref('B') is called before insert_one. A duplicate (DuplicateKeyError -> 409) uses up a reference number, leaving gaps (EDV-B-2026-0004 missing). Either check taken slots in the validation step before allocating a ref, or allocate the ref after a successful insert."},
+      {"endpoint": "GET /api/public/* ?preview=true", "issue": "preview_mode declares 'preview: int'. '?preview=true' returns 422 on every public endpoint (the frontend uses preview=1, so it is not user-facing). Use bool or tolerate strings."},
+      {"endpoint": "DELETE /api/cms/page/{id}", "issue": "System pages (home/pricing/quote...) have key=None, so DELETE hard-deletes them. An editor can permanently remove the home page. Consider protecting docs with draft.system_key (soft-delete or 409)."},
+      {"endpoint": "DELETE /api/cms-media/{id}", "issue": "No reference check: deleting media used by the logo or sections leaves broken images."},
+      {"endpoint": "POST /api/auth/login", "issue": "The lockout response (423) only appears for existing accounts, which allows minor account enumeration. Acceptable for an MVP."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Booking section (components/sections/Forms.tsx line 90/96)", "issue": "Horizontal page overflow. The grid 'container-x grid gap-10 lg:grid-cols-[1fr_1.4fr]' has children without min-w-0. Grid tracks of '1fr' have min-width:auto, so the day strip 'flex overflow-x-auto' (23 days) never scrolls: it stretches the form to ~1767px. Affects /fr/ and /en/ home (booking section) and /fr/reserver-un-appel at 375px (scrollWidth 1783 vs 375), and the booking page at 1920px (scrollWidth 2374; the form card runs off the right edge and the footer is cut). Fix: add 'min-w-0' to both grid children (the <div> on line 91 and the <form> on line 96), or use 'grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'.", "selector": "[data-testid='section-booking'] form, [data-testid='booking-days']", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Custom page without hero (e.g. newly created /fr/bourses with one rich_text section)", "issues": ["Page title is not rendered anywhere (no h1) unless a hero section is added. Consider rendering the page title as a fallback h1 when the first section is not a hero."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_eduvia_api.py", "/app/backend/tests/test_eduvia_cms_flows.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix the booking section horizontal overflow (add min-w-0 to the grid children in Forms.tsx BookingSection): it breaks JRN-27 on home and the booking page at 375px and also overflows on desktop 1920px",
+    "Fix the contact rate-limit IP extraction so X-Forwarded-For spoofing cannot bypass the 5/min limit",
+    "Allocate the booking ref only after a successful insert (or pre-check taken slots) so 409s do not use up refs",
+    "Optional: accept preview=true, protect system pages from hard delete, add a reference check before deleting media"
+  ],
+  "critical_code_review_comments": [
+    "core.client_ip trusts the client-supplied first XFF hop (security)",
+    "public.create_booking: generate_slots validation ignores already-taken slots, so the 409 only comes from the unique index after next_ref has been consumed",
+    "cms.delete_item hard-deletes pages that carry draft.system_key; menu items pointing to page:<id> of a deleted page become dangling",
+    "Google auth is a JWT exchange (/api/auth/google) rather than a cookie session: playbook items about the session_token cookie, /api/auth/session and /api/auth/logout do not apply (logout is client-side only because the JWT is stateless, with a 7-day expiry and no revocation)",
+    "Sitemap: /sitemap.xml works in preview via setupProxy.js and in Docker via nginx.conf location = /sitemap.xml - OK"
+  ],
+  "updated_files": ["/app/backend/tests/test_eduvia_api.py", "/app/backend/tests/test_eduvia_cms_flows.py"],
+  "success_rate": {"backend": "100% (27/27 functional tests); 1 high-priority security issue", "frontend": "~92% (JRN-27 mobile overflow fails on home + booking; all other journeys pass)"},
+  "test_credentials": "Used /app/memory/test_credentials.md (admin, editor, student). The seeded admin was never locked. The lockout test used a freshly registered test_lock_* user (deleted afterwards).",
+  "seed_data_creation": "None kept. All test quotes/bookings/messages/leads/emails/users were deleted from Mongo by exact test emails. TEST page, FAQ, blog post, promotion and archived Belgique destination were deleted. Seeded content changed during the CMS tests was restored and republished: home hero title FR/EN, home section order/visibility, main menu (child removed), France price 350000, contact phone, branding color_primary #0D47A1, logo /api/media/seed-logo.png. Side effect: published_at timestamps of the home page, main menu, France destination and the branding/contact settings now show today's time.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: REACT_APP_BACKEND_URL=<url> pytest /app/backend/tests -n 0. test_eduvia_api.py creates quotes/bookings/contacts/users with test_*@example.com emails and does not clean up Mongo records (there are no delete APIs for them). Clean up via mongosh by those exact emails. test_eduvia_cms_flows.py soft-deletes (archives) a 'test-belgique' destination; remove it in Mongo by draft.slug.fr='test-belgique' and archived:true. The contact rate-limit test relies on a spoofed X-Forwarded-For; once the XFF fix lands, that test must change (e.g. expect a 429 after 5 requests from the real IP, and wait 60s between runs). Admin page ids: home c407c3acea90492f94fd17dc1b014c86. Public sections have a data-section-type attribute. The quote installment test id quote-installment-plan-2 is index-based (= 3 installments). Not tested: drag-and-drop reorder (only the up/down buttons), editing testimonial/scholarship/university/legal/footer/social/SEO items in the UI (covered generically through the FAQ/blog/settings API paths), the full Google OAuth completion, and the >10MB upload via the UI (tested via the API only)."
+}
